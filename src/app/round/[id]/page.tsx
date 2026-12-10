@@ -23,13 +23,8 @@ export default async function RoundPage({ params }: { params: Promise<{ id: stri
   if (!/^\d{1,9}$/.test(raw)) notFound();
   const id = Number(raw);
   const s = await ledgerState();
-  if (!s.deployed) {
-    return (
-      <>
-        <PageHead label={`Round #${id}`} title="No such round yet" lead="QguardLedger is not deployed yet, so no round exists." />
-      </>
-    );
-  }
+  // No ledger yet, or no round with this id: a real 404, not a page that answers 200.
+  if (!s.deployed) notFound();
   const r = s.rounds.find((x) => x.id === id);
   if (!r) notFound();
   const p = s.probers.find((x) => x.address === r.prober);

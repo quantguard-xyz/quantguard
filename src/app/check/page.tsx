@@ -2,6 +2,7 @@ import { PageHead, Section } from "@/components/qg/Section";
 import { LiveCheck } from "@/components/qg/LiveCheck";
 import { RESULT_MEANING, ResultChip } from "@/components/qg/Result";
 import { BRAND } from "@/config/brand";
+import { quickHosts } from "@/lib/quickhosts";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -22,7 +23,7 @@ export default async function CheckPage({ searchParams }: { searchParams: Promis
       />
       <div className="qg-wrap pb-8">
         <div className="qg-card !p-5 md:!p-7">
-          <LiveCheck initial={host} oneClick={[BRAND.domain, "rpc.mainnet.chain.robinhood.com", "robinhoodchain.blockscout.com"]} />
+          <LiveCheck initial={host} oneClick={quickHosts(["rpc.mainnet.chain.robinhood.com", "robinhoodchain.blockscout.com"])} />
         </div>
       </div>
       <Section label="Reading a result" title="What each colour means">

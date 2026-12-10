@@ -18,6 +18,9 @@ const MODES: { key: keyof BundleEntry["detail"]; title: string; offer: string }[
   { key: "browserLike", title: "Browser-like", offer: "offers all four, TLS 1.2 or 1.3" },
 ];
 
+/** Pre-filled in the input so the first click on "Check live" runs a real check. */
+const DEFAULT_HOST = "rpc.mainnet.chain.robinhood.com";
+
 const time = (ms: number) => new Date(ms).toISOString().replace("T", " ").slice(0, 19) + " UTC";
 
 function ModeRow({ title, offer, m }: { title: string; offer: string; m: ModeOutcome }) {
@@ -45,7 +48,7 @@ function ModeRow({ title, offer, m }: { title: string; offer: string; m: ModeOut
  */
 export function LiveCheck({ initial = "", tone = "dark", oneClick }: { initial?: string; tone?: "dark" | "lime"; oneClick?: string[] }) {
   const health = useJson<Health>("/api/health", 300_000);
-  const [host, setHost] = useState(initial);
+  const [host, setHost] = useState(initial || DEFAULT_HOST);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<Ok | Refused | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -94,7 +97,7 @@ export function LiveCheck({ initial = "", tone = "dark", oneClick }: { initial?:
         <input
           id="qg-host"
           className={`qg-input ${lime ? "" : "dark"}`}
-          placeholder="rpc.mainnet.chain.robinhood.com"
+          placeholder={DEFAULT_HOST}
           value={host}
           onChange={(e) => setHost(e.target.value)}
           autoComplete="off"

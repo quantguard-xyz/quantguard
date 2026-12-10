@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PageHead, Section } from "@/components/qg/Section";
-import { BRAND, CHAIN } from "@/config/brand";
+import { BRAND, CHAIN, LEDGER_ECDSA_NOTE, PROBER_TRUST_NOTE } from "@/config/brand";
 import { LEDGER_RULES } from "@/config/contracts";
 import { pageMeta } from "@/lib/seo";
 
@@ -78,8 +78,9 @@ export default function DocsPage() {
             The contract does not verify the ML-DSA-44 signature itself: your browser does, from the anchored data. The contract binds each key to one address
             (a key cannot be reused by another prober), allows one round per prober per day, and lets anyone record that two probers anchored different results
             for the same host on the same day (<code>challengeRound</code>, both Merkle proofs checked on chain). The round file is signed with ML-DSA-44 so you can
-            check it without trusting this site.
+            check it without trusting this site. {PROBER_TRUST_NOTE}
           </p>
+          <p>{LEDGER_ECDSA_NOTE}</p>
         </div>
       </Section>
       <Section label="Verify" title="Verify a round without this site">
@@ -100,8 +101,7 @@ export default function DocsPage() {
             in full {LEDGER_RULES.bondDelayDays} days after you retire (<code>--retire</code>, then <code>--withdraw-bond</code>). Nobody else can take it.
           </p>
           <p>
-            Gas measured in the contract&apos;s tests on a fork of {CHAIN.name}: a 40-result round uses about 164,000 gas of execution plus its calldata (about 5.7 KB);
-            registering about 157,000. Real costs appear on <Link href="/evidence">/evidence</Link> from receipts once transactions exist.
+            Gas costs appear on <Link href="/evidence">/evidence</Link>, read from receipts, once real transactions exist.
           </p>
         </div>
         <pre className="qg-pre">{RUN}</pre>

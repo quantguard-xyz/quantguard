@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { BRAND, CHAIN } from "@/config/brand";
+import { BRAND, CHAIN, LEDGER_ECDSA_NOTE, PROBER_TRUST_NOTE, boardScope } from "@/config/brand";
+import { quickHosts } from "@/lib/quickhosts";
 import { BOARD_HOSTS } from "@/config/hosts";
 import { LEDGER_RULES } from "@/config/contracts";
 import { DotMatrix } from "@/components/qg/DotMatrix";
@@ -24,12 +25,12 @@ const FEATURES = [
   {
     icon: ServerIcon,
     title: "Daily board, anchored",
-    body: `Once a day the team's prober checks the ${BOARD_HOSTS.length} Robinhood Chain hosts on the board, signs the results with ML-DSA-44 and anchors their Merkle root in QguardLedger.`,
+    body: `Once a day the team's prober checks the ${boardScope(BOARD_HOSTS.length)} on the board, signs the results with ML-DSA-44 and anchors their Merkle root in QguardLedger.`,
   },
   {
     icon: KeyIcon,
     title: "Verify in your browser",
-    body: "The round file travels in the transaction itself. Your browser reads it from the chain, recomputes the root and checks the ML-DSA-44 signature, without trusting this site.",
+    body: `The round file travels in the transaction itself. Your browser reads it from the chain, recomputes the root and checks the ML-DSA-44 signature, without trusting this site. ${PROBER_TRUST_NOTE}`,
   },
 ];
 
@@ -60,7 +61,7 @@ export default function Home() {
             </h1>
             <p className="qg-lead mx-auto max-w-[680px]">{BRAND.tagline}</p>
             <div className="mx-auto w-full max-w-[720px] text-left">
-              <LiveCheck tone="lime" oneClick={[BRAND.domain, "rpc.mainnet.chain.robinhood.com"]} />
+              <LiveCheck tone="lime" oneClick={quickHosts(["rpc.mainnet.chain.robinhood.com"], "robinhoodchain.blockscout.com")} />
             </div>
             <div className="mx-auto w-full max-w-[720px]">
               <HandshakeTrace />
@@ -99,6 +100,9 @@ export default function Home() {
             <LastRound />
           </div>
         </div>
+        <p className="mt-6 max-w-[820px] text-[14px] leading-relaxed text-faint" data-reveal>
+          {PROBER_TRUST_NOTE} {LEDGER_ECDSA_NOTE}
+        </p>
       </Section>
 
       <Section label="How a check runs" title="From a name to a signed result">
