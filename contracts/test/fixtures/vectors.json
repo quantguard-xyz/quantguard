@@ -1,0 +1,226 @@
+{
+ "window": 20432,
+ "entries": [
+  {
+   "host": "rpc.vector-one.org",
+   "ip": "203.0.114.1",
+   "result": 3,
+   "modes": 7,
+   "group": 4588,
+   "tls": 772,
+   "cipher": "TLS_AES_128_GCM_SHA256",
+   "certFp": "0xcf4dda5b40b4086319dc08662f031e9deb1c5ad7aece08af11a18ed3c1a7bd70",
+   "checkedAt": 1765332000,
+   "detail": {
+    "hybridOnly": {
+     "ok": false,
+     "ms": 0
+    },
+    "classicalOnly": {
+     "ok": false,
+     "ms": 0
+    },
+    "browserLike": {
+     "ok": false,
+     "ms": 0
+    }
+   }
+  },
+  {
+   "host": "explorer.vector-two.org",
+   "ip": "203.0.114.1",
+   "result": 2,
+   "modes": 6,
+   "group": 29,
+   "tls": 772,
+   "cipher": "TLS_AES_128_GCM_SHA256",
+   "certFp": "0xfa5a2406cc314749aae1442be086d153a7b38f7cb03f8a2904e53a8d7c9d5900",
+   "checkedAt": 1765332007,
+   "detail": {
+    "hybridOnly": {
+     "ok": false,
+     "ms": 0
+    },
+    "classicalOnly": {
+     "ok": false,
+     "ms": 0
+    },
+    "browserLike": {
+     "ok": false,
+     "ms": 0
+    }
+   }
+  },
+  {
+   "host": "bridge.vector-three.org",
+   "ip": "203.0.114.1",
+   "result": 1,
+   "modes": 4,
+   "group": 23,
+   "tls": 771,
+   "cipher": "TLS_AES_128_GCM_SHA256",
+   "certFp": "0x36c60a4fe975315b4366dc3b6489cc874ef1b420e1c059e1a467333ead0bc8fa",
+   "checkedAt": 1765332014,
+   "detail": {
+    "hybridOnly": {
+     "ok": false,
+     "ms": 0
+    },
+    "classicalOnly": {
+     "ok": false,
+     "ms": 0
+    },
+    "browserLike": {
+     "ok": false,
+     "ms": 0
+    }
+   }
+  },
+  {
+   "host": "app.vector-four.org",
+   "ip": "203.0.114.1",
+   "result": 0,
+   "modes": 0,
+   "group": 0,
+   "tls": 0,
+   "cipher": "TLS_AES_128_GCM_SHA256",
+   "certFp": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "checkedAt": 1765332021,
+   "detail": {
+    "hybridOnly": {
+     "ok": false,
+     "ms": 0
+    },
+    "classicalOnly": {
+     "ok": false,
+     "ms": 0
+    },
+    "browserLike": {
+     "ok": false,
+     "ms": 0
+    }
+   }
+  },
+  {
+   "host": "api.vector-five.org",
+   "ip": "203.0.114.1",
+   "result": 3,
+   "modes": 7,
+   "group": 4588,
+   "tls": 772,
+   "cipher": "TLS_AES_128_GCM_SHA256",
+   "certFp": "0x022310e34f24f58bf59409cda6442b3b87f0b360262bb31ce1f9d4ebd657e095",
+   "checkedAt": 1765332028,
+   "detail": {
+    "hybridOnly": {
+     "ok": false,
+     "ms": 0
+    },
+    "classicalOnly": {
+     "ok": false,
+     "ms": 0
+    },
+    "browserLike": {
+     "ok": false,
+     "ms": 0
+    }
+   }
+  }
+ ],
+ "solLeaves": [
+  {
+   "hostHash": "0x5b0fc3702ed660ffafbdb4d92a60cee271fb9f010555b65445f36dc9e439a25b",
+   "result": 3,
+   "modes": 7,
+   "group": 4588,
+   "tlsVersion": 772,
+   "certFp": "0xcf4dda5b40b4086319dc08662f031e9deb1c5ad7aece08af11a18ed3c1a7bd70",
+   "checkedAt": 1765332000
+  },
+  {
+   "hostHash": "0xb9277d3d6934992f9c94089ef551a7938270bd8d1154b4c25a21223fa70dd99e",
+   "result": 2,
+   "modes": 6,
+   "group": 29,
+   "tlsVersion": 772,
+   "certFp": "0xfa5a2406cc314749aae1442be086d153a7b38f7cb03f8a2904e53a8d7c9d5900",
+   "checkedAt": 1765332007
+  },
+  {
+   "hostHash": "0x9764032140f02e12aecbb1f5fbc7a0f1d185c163f92ee5847bb88e638b9c927b",
+   "result": 1,
+   "modes": 4,
+   "group": 23,
+   "tlsVersion": 771,
+   "certFp": "0x36c60a4fe975315b4366dc3b6489cc874ef1b420e1c059e1a467333ead0bc8fa",
+   "checkedAt": 1765332014
+  },
+  {
+   "hostHash": "0xbc2328a41ce4fdaf1d7cf3163f61d3cbb6620b9d2e198f651565dffe041e7e7b",
+   "result": 0,
+   "modes": 0,
+   "group": 0,
+   "tlsVersion": 0,
+   "certFp": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "checkedAt": 1765332021
+  },
+  {
+   "hostHash": "0xe9e972aedc475634701dc4654b67363a8d348e0f6958949d126d3dc63c2611b9",
+   "result": 3,
+   "modes": 7,
+   "group": 4588,
+   "tlsVersion": 772,
+   "certFp": "0x022310e34f24f58bf59409cda6442b3b87f0b360262bb31ce1f9d4ebd657e095",
+   "checkedAt": 1765332028
+  }
+ ],
+ "hostHashes": [
+  "0x5b0fc3702ed660ffafbdb4d92a60cee271fb9f010555b65445f36dc9e439a25b",
+  "0xb9277d3d6934992f9c94089ef551a7938270bd8d1154b4c25a21223fa70dd99e",
+  "0x9764032140f02e12aecbb1f5fbc7a0f1d185c163f92ee5847bb88e638b9c927b",
+  "0xbc2328a41ce4fdaf1d7cf3163f61d3cbb6620b9d2e198f651565dffe041e7e7b",
+  "0xe9e972aedc475634701dc4654b67363a8d348e0f6958949d126d3dc63c2611b9"
+ ],
+ "leaves": [
+  "0x43c2237c664ee50fb9c4b0d23e54e8a3bd310115111ed1417fcfbcccfdcc7c76",
+  "0x5fc7529fe5e9f1b4563f1c6abcf81285999a40f40fefcc381b19f572dbd0401c",
+  "0x458aaf2474050d5c360a102c1d8409b1b084e5256b2791201780f8c3ed59deb3",
+  "0x45d22b6c2219466b46b87761d56b0be0e275b26a81951ca5c8bf7ac66b67fbd0",
+  "0x109a15afd88faad76f3c9b1204fe84171cad616042b91252e685a39029e029d2"
+ ],
+ "root": "0xf0a2e8596c3a771f800ffc7786f24ff6532d8153aaca7cadf29c7325e122fa8c",
+ "proofs": [
+  [
+   "0x5fc7529fe5e9f1b4563f1c6abcf81285999a40f40fefcc381b19f572dbd0401c",
+   "0x98fab8bbae045e5fd099a8a4190618fd0ef06a8d878d7ec15700d68c03632294",
+   "0x109a15afd88faad76f3c9b1204fe84171cad616042b91252e685a39029e029d2"
+  ],
+  [
+   "0x43c2237c664ee50fb9c4b0d23e54e8a3bd310115111ed1417fcfbcccfdcc7c76",
+   "0x98fab8bbae045e5fd099a8a4190618fd0ef06a8d878d7ec15700d68c03632294",
+   "0x109a15afd88faad76f3c9b1204fe84171cad616042b91252e685a39029e029d2"
+  ],
+  [
+   "0x45d22b6c2219466b46b87761d56b0be0e275b26a81951ca5c8bf7ac66b67fbd0",
+   "0xaa9c7d14a83f8aa6198720a81cb8886a13f5265002e0f016d254e6522821fb8c",
+   "0x109a15afd88faad76f3c9b1204fe84171cad616042b91252e685a39029e029d2"
+  ],
+  [
+   "0x458aaf2474050d5c360a102c1d8409b1b084e5256b2791201780f8c3ed59deb3",
+   "0xaa9c7d14a83f8aa6198720a81cb8886a13f5265002e0f016d254e6522821fb8c",
+   "0x109a15afd88faad76f3c9b1204fe84171cad616042b91252e685a39029e029d2"
+  ],
+  [
+   "0x176cf7dfc7bc5d3b55cdec9852704d3ba3d5d70bcc917d9a512c23d3204726bb"
+  ]
+ ],
+ "digest": {
+  "chainId": 4663,
+  "ledger": "0x00000000000000000000000000000000000a11ce",
+  "prober": "0x00000000000000000000000000000000000b0b00",
+  "window": 20432,
+  "root": "0xf0a2e8596c3a771f800ffc7786f24ff6532d8153aaca7cadf29c7325e122fa8c",
+  "count": 5,
+  "value": "0x831612857b039b78a90d9054323709c704fc951e1d87d574f451abf7d460af86"
+ }
+}
