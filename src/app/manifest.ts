@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: BRAND.name,
     short_name: BRAND.name,
-    description: `Post-quantum TLS checks of ${BRAND.chainName} hosts, with daily board rounds anchored on chain.`,
+    description: `Post-quantum TLS checks of ${BRAND.chainName} hosts, with daily board rounds to be anchored on chain by the team's prober.`,
     start_url: "/",
     display: "standalone",
     background_color: "#0a0a0a",

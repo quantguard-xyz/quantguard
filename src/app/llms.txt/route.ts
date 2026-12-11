@@ -17,7 +17,7 @@ ${BRAND.description}
 - Contract: QguardLedger ${ledgerLive() ? CONTRACTS.ledger : "(not deployed yet)"}. No owner, no admin, no upgrade.
 - Key exchange checked: X25519MLKEM768 (X25519 + ML-KEM-768, NIST FIPS 203), TLS 1.3, port 443. Three handshakes: hybrid only, classical only, browser-like.
 - Results: green = hybrid-only handshake succeeded; yellow = TLS 1.3 without it; red = TLS 1.2 or older only; grey = no handshake (never red).
-- Live checks run from the site's server and are not written on chain. Board rounds (${boardScope(BOARD_HOSTS.length)}) are anchored once a day.
+- Live checks run from the site's server and are not written on chain. Board rounds (${boardScope(BOARD_HOSTS.length)}) are anchored once a day after the team's prober starts posting; see /rounds for what exists.
 - Round files are signed with ML-DSA-44 (NIST FIPS 204); the signature is checked in the browser from data read on chain. ${PROBER_TRUST_NOTE}
 - ${LEDGER_ECDSA_NOTE}
 - Probers lock a ${LEDGER_RULES.bondEth} ETH bond, returned ${LEDGER_RULES.bondDelayDays} days after retiring. Today every prober is run by the QuantGuard team.

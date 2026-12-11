@@ -1,16 +1,16 @@
 import { isAddress } from "@/config/brand";
 
 /*
- * Deployed addresses on Robinhood Chain 4663. Empty until the owner deploys from /deploy (localhost only); with these empty
- * every page says "not deployed yet". This is the one place the addresses live.
+ * Deployed addresses on Robinhood Chain 4663 (deployed by the owner and checked with `npm run verify-deployment`). This is
+ * the one place the addresses live.
  */
 const DEPLOYED = {
   /** QguardLedger on Robinhood Chain 4663. */
-  ledger: "" as string,
+  ledger: "0x8cc27f38717adf87e3bfc24b9c570d83301f5864" as string,
   /** Robinhood Chain block of the deployment (from the receipt): log scans start here. */
-  deployBlock: 0,
+  deployBlock: 135624079,
   /** Creation transaction (verify-deployment, explorer kit). */
-  ledgerTx: "",
+  ledgerTx: "0x7a94a2de977071e56dda3c830923140311112952770f68d63aacc9ed4cdccd4f",
 };
 
 /*

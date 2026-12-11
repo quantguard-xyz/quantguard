@@ -9,8 +9,8 @@ Does the RPC, explorer or dapp you use on Robinhood Chain protect its traffic wi
 This repository is the working code behind https://quantguard.xyz.
 
 - **The live check runs today.** Any public host name, port 443, three handshakes from the site's server: hybrid only, classical only, browser-like. Only a TLS ClientHello is sent; no HTTP request. Its result is shown to the visitor and is not written on chain.
-- **The contract is not deployed yet.** `QguardLedger` is written and tested in this repository. Until it is deployed on Robinhood Chain, the board has no anchored results and every page says "not deployed yet".
-- **The prober is built and tested, not running on mainnet yet.** It starts once the contract is live. Today every prober would be run by the QuantGuard team, so the board depends on the team; anyone can register a second prober with a bond.
+- **The contract is deployed, with no rounds yet.** `QguardLedger` is live on Robinhood Chain at `0x8cc27f38717adf87e3bfc24b9c570d83301f5864` (source verified on the explorer, creation code checked with `npm run verify-deployment`). No prober is registered and no round has been posted, so the board has no anchored results yet.
+- **The prober is built and tested, not running on mainnet yet.** It has not registered or posted a round. Today every prober would be run by the QuantGuard team, so the board depends on the team; anyone can register a second prober with a bond.
 - **Planned, not built:** checks over QUIC / HTTP/3, post-quantum certificates, token features (Concept).
 - **What nothing here claims:** a green result is not a security guarantee. It means one handshake from one place at one moment used the hybrid group. Certificates and signatures on the web are still classical; only the key exchange is checked. $QGUARD has no promised value.
 
@@ -51,14 +51,15 @@ The fork test runs only when `QGUARD_FORK_URL` points at a Robinhood Chain RPC.
 
 ### What was checked for this snapshot
 
-10 Dec 2026 (UTC), Node.js 25.8.2 with OpenSSL 3.6.3, forge 1.5.1, solc 0.8.30:
+10 and 11 Dec 2026 (UTC), Node.js 25.8.2 with OpenSSL 3.6.3, forge 1.5.1, solc 0.8.30:
 
 - `npm run typecheck`: exit 0.
-- `npm test`: 51 pass, 0 fail (host input rules, address guard, resolver pinning, loopback TLS servers for each result colour, NIST ACVP ML-DSA-44 keyGen 25/25 and sigVer 15/15, Merkle, bundle, round verification with tamper cases, relay, rate limits, prober keys).
+- `npm test` (11 Dec): 53 pass, 0 fail (host input rules, address guard, resolver pinning, loopback TLS servers for each result colour, NIST ACVP ML-DSA-44 keyGen 25/25 and sigVer 15/15, Merkle, bundle, round verification with tamper cases, relay, rate limits, prober keys).
 - `forge test`: 34 passed, 0 failed: 28 unit and fuzz tests, 3 invariants (rounds, round index, bonds equal balance), 2 cross-checks against the TypeScript encoding, 1 test on a fork of Robinhood Chain (deploy, bond, a 40-result round, a recorded disagreement).
-- `npm run build`: 26 routes.
-- Browser run on a local chain (anvil, chain id 4663) with two probers posting real checks of the 22 board hosts: 10 of 10 checks passed (live check, in-browser round verification including eth_call to `round`, `roundDigest` and `proveLeaf`, board, wallet dialog, deploy page, layout at 360 to 1440 px, reduced motion).
-- Not run: anything on Robinhood Chain mainnet (the contract is not deployed yet).
+- `npm run build` (11 Dec): 25 routes.
+- Browser run on a local chain (anvil, chain id 4663) with two probers posting real checks of the 22 board hosts: 10 of 10 checks passed (live check, in-browser round verification including eth_call to `round`, `roundDigest` and `proveLeaf`, board, wallet dialog, the local deploy page (since removed), layout at 360 to 1440 px, reduced motion).
+- `npm run verify-deployment -- --ledger 0x8cc27f38717adf87e3bfc24b9c570d83301f5864 --tx 0x7a94a2de977071e56dda3c830923140311112952770f68d63aacc9ed4cdccd4f` (11 Dec): all checks passed (creation code equals this repository's build, 6,330 bytes; runtime 6,299 bytes; constants read back; roundCount 0).
+- Not run: any prober round on Robinhood Chain mainnet (none has been posted yet).
 
 ## Look at the site
 
@@ -68,13 +69,13 @@ npm run build
 npm start
 ```
 
-Open http://localhost:4962. The live check, the docs and every page work with no configuration; the board, rounds and evidence say "not deployed yet" until `src/config/contracts.ts` holds a deployed address. Optional: `KV_REST_API_URL` + `KV_REST_API_TOKEN` (a Redis REST store; without it rate limits and the 10-minute check cache are kept per server instance) and `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` (32 hex characters; without it WalletConnect shows "Not configured on this site yet").
+Open http://localhost:4962. The live check, the docs and every page work with no configuration; the board, rounds and evidence read QguardLedger at the address in `src/config/contracts.ts` (empty there means they say "not deployed yet"). Optional: `KV_REST_API_URL` + `KV_REST_API_TOKEN` (a Redis REST store; without it rate limits and the 10-minute check cache are kept per server instance) and `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` (32 hex characters; without it WalletConnect shows "Not configured on this site yet").
 
 ## Contracts
 
 | Contract | Address | Explorer |
 |---|---|---|
-| QguardLedger | not deployed yet | — |
+| QguardLedger | `0x8cc27f38717adf87e3bfc24b9c570d83301f5864` | [Blockscout](https://robinhoodchain.blockscout.com/address/0x8cc27f38717adf87e3bfc24b9c570d83301f5864?tab=contract) |
 
 `QguardLedger` records probers and their daily rounds. A prober registers an ML-DSA-44 public key (1,312 bytes, emitted in full in the event; each key can belong to one address only) and locks a bond of exactly 0.005 ETH, returned in full 7 days after it retires. It may post one round per UTC day (one hour of grace after midnight): the Merkle root, the result count, and the round file itself in calldata, of which only the keccak256 is stored. `challengeRound` lets anyone record that two probers anchored different results for the same host on the same day, with both Merkle proofs checked on chain. The contract does not verify the ML-DSA-44 signature; the browser does, from data read on chain. No owner, no admin, no fee, no pause, no upgrade; it holds only the probers' bonds.
 
@@ -121,7 +122,7 @@ $QGUARD is the QuantGuard token on Robinhood Chain. Contract address: announced 
 | `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` | WalletConnect in the wallet dialog | 32 hex characters |
 | `ROBINHOOD_RPC_URL` / `NEXT_PUBLIC_ROBINHOOD_RPC_URL` | your own RPC for server / browser reads | https URL |
 
-3. Contract: `npm start` locally and open `/deploy` (localhost only), or deploy `QguardLedger` (no constructor arguments) with any tool. Put `ledger`, `deployBlock` and `ledgerTx` into `src/config/contracts.ts`, then run `npm run verify-deployment`.
+3. Contract: deploy `QguardLedger` (no constructor arguments, creation code in `src/lib/contracts/bytecode.json`) with any tool. Put `ledger`, `deployBlock` and `ledgerTx` into `src/config/contracts.ts`, then run `npm run verify-deployment`.
 4. Prober: `npm run prober:keygen -- /absolute/path/prober.seed`, a gas key file (`0x` + 64 hex, mode 600) for an address holding a little more than 0.005 ETH, then `npm run prober -- --register "label"` and a daily cron of `npm run prober` with `QUANTGUARD_PROBER_SK_PATH`, `QUANTGUARD_PROBER_GAS_KEY_PATH` and `QUANTGUARD_PROBER_VANTAGE` ("city, provider"). Optional: `QUANTGUARD_RPC_URL`, `QUANTGUARD_LEDGER`, `QUANTGUARD_PROBER_STATE_DIR`. The key files are read from those paths and never printed.
 
 ## Contributing
