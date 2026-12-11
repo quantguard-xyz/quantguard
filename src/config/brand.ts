@@ -43,7 +43,7 @@ export const BRAND = {
   hasX: X_HANDLE.length > 0,
   xHandle: X_HANDLE ? `@${X_HANDLE}` : "",
   // Public source repository: not created yet (hidden until it exists).
-  github: "https://github.com/",
+  github: "https://github.com/quantguard-xyz/quantguard", // public repository (MIT), named by the owner 11 Dec 2026
   ca: CA,
 } as const;
 
