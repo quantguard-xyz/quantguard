@@ -19,7 +19,8 @@ export type Runtime = { node: string; openssl: string; hybrid: boolean };
 export const runtimeInfo = (): Runtime => ({ node: process.versions.node, openssl: process.versions.openssl, hybrid: hybridSupported() });
 
 export function vantage(): string {
-  const region = process.env.VERCEL_REGION;
+  // VERCEL_REGION on Vercel; HOSTING_REGION (e.g. "Singapore") when self-hosted.
+  const region = process.env.VERCEL_REGION ?? process.env.HOSTING_REGION;
   return region ? `this site's server (hosting region ${region})` : "this site's server";
 }
 

@@ -8,9 +8,9 @@ const CA: string = "TBA";
 /**
  * True once the domain points at this deployment. While false, the production *.vercel.app host is served as is (kept
  * out of search with noindex) instead of redirecting to a domain that does not serve the site.
- * 10 Dec 2026: quantguard.xyz was bought by the owner today; DNS still answers NXDOMAIN, so false.
+ * 11 Dec 2026: quantguard.xyz serves this site (self-hosted on Coolify behind a CDN proxy), so true.
  */
-export const DOMAIN_LIVE = false;
+export const DOMAIN_LIVE = true;
 
 export const isAddress = (v: string): v is `0x${string}` => /^0x[0-9a-fA-F]{40}$/.test(v);
 
@@ -21,8 +21,8 @@ const SLUG = "quantguard";
 /** Shown upper case everywhere. The only place the ticker is written. */
 const TICKER = "QGUARD";
 const DOMAIN = "quantguard.xyz";
-/** X account of the project. Empty until the owner names one: hides every X link, twitter:site and sameAs. */
-const X_HANDLE: string = "";
+/** X account of the project (owner, 11 Dec 2026). Empty would hide every X link, twitter:site and sameAs. */
+const X_HANDLE: string = "quantguard_xyz";
 
 export const BRAND = {
   name: NAME,

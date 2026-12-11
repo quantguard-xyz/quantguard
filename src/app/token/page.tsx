@@ -10,7 +10,7 @@ export const metadata = pageMeta({
 });
 
 // Content hash of public/brand/mark-tile.webp; bump when the tile changes (make-assets / apply-owner-assets print it).
-const TOKEN_LOGO_V = "3c96aba8";
+const TOKEN_LOGO_V = "74a25dbc";
 
 const FEATURES = [
   { h: "More hosts on the daily board", p: `A project could ask for its own hosts to be added to the team prober's daily round, paid in ${BRAND.symbol}.` },

@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   // Next writes agent instruction files at the repo root unless this is off.
   // The public repository carries no Markdown but its README.
   agentRules: false,
+  // Self-contained server for the Docker image (Coolify); Vercel ignores it.
+  output: "standalone",
   // Put metadata in <head> for every client, so titles, canonicals and share
   // cards are in the first HTML any crawler or link previewer reads.
   htmlLimitedBots: /.*/,

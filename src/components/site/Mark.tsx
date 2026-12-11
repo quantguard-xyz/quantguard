@@ -1,5 +1,5 @@
-/* The brand mark from public/brand/mark.webp drawn as a CSS mask, so it takes the text colour (owner's file or placeholder). */
-export const MARK_V = "3c96aba8";
+/* The owner mark from public/brand/mark.webp drawn as a CSS mask, so it takes the text colour (lime in the wordmark, like the owner file). */
+export const MARK_V = "378996b6";
 
 export function Mark({ size = 22, className = "" }: { size?: number; className?: string }) {
   const url = `url(/brand/mark.webp?v=${MARK_V})`;
@@ -15,7 +15,7 @@ export function Mark({ size = 22, className = "" }: { size?: number; className?:
 export function Wordmark() {
   return (
     <span className="inline-flex items-center gap-2">
-      <Mark size={24} />
+      <Mark size={24} className="text-lime" />
       <span className="text-[19px] font-medium leading-none tracking-[-0.03em]">QuantGuard</span>
     </span>
   );

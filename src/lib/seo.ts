@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BRAND, CHAIN, hasGithub } from "@/config/brand";
 
 /** Share image version: sha256 prefix of src/app/opengraph-image.jpg (bump when the file changes). */
-export const OG_V = "660d4e51";
+export const OG_V = "93cb5830";
 export const OG_ALT = `${BRAND.name}: does this host speak post-quantum TLS? Live checks of X25519MLKEM768, daily board rounds anchored on Robinhood Chain.`;
 
 export const HOME_TITLE = `${BRAND.name} | Post-quantum TLS checks for Robinhood Chain hosts`;

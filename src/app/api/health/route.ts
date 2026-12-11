@@ -37,7 +37,7 @@ export async function GET(request: Request) {
       latestRound: s?.rounds[0]?.id ?? null,
       liveCheck: rt.hybrid,
       runtime: { node: rt.node, openssl: rt.openssl, offersX25519MLKEM768: rt.hybrid },
-      commit: process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.NEXT_PUBLIC_COMMIT ?? null,
+      commit: process.env.VERCEL_GIT_COMMIT_SHA || process.env.SOURCE_COMMIT || process.env.NEXT_PUBLIC_COMMIT || null,
       proof: "/api/proof",
     },
     10,
