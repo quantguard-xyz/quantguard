@@ -92,7 +92,7 @@ export default function DocsPage() {
       <Section id="second-prober" label="Run a prober" title="Run a second prober">
         <div className="qg-prose mb-6 max-w-[820px]">
           <p>
-            Today every prober is run by the QuantGuard team, so the board depends on the team. A prober run by someone else, from another place, is what turns
+            The first prober is the team's own, so until someone else registers one the board depends on the team. A prober run by someone else, from another place, is what turns
             &ldquo;the team says&rdquo; into &ldquo;N of M probers agree&rdquo;. The prober is a Node script in the source code; it needs Node 22.20+ or 24.5+, one
             ML-DSA-44 key, one {CHAIN.name} address with a little ETH, and a machine that stays on.
           </p>

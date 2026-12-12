@@ -3,6 +3,9 @@ import { clientIp } from "@/lib/netkey";
 import { spend } from "@/lib/ratelimit";
 import { getStore } from "@/lib/server/store";
 import { liveCheck } from "@/lib/server/livecheck";
+import { boardStatus } from "@/lib/server/status";
+import { statusCopy } from "@/lib/statusCopy";
+import { BOARD_HOSTS } from "@/config/hosts";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -24,5 +27,6 @@ export async function GET(request: Request) {
   if (!(await spend(store, "check-day", ip, 1, 40, 86_400, { aggregate: true }))) return NextResponse.json({ error: "Forty checks per day from one network. The board stays open." }, { status: 429, headers: noStore });
   const out = await liveCheck(host, store, () => spend(store, "check-site", "all", 1, 60, 60));
   if ("refused" in out) return NextResponse.json({ error: out.refused }, { status: out.status, headers: noStore });
-  return NextResponse.json({ ...out, onChain: false, note: "Live check from this server. Not written on chain; board hosts are anchored once a day." }, { headers: noStore });
+  const note = statusCopy(await boardStatus(), BOARD_HOSTS.length).checkNote;
+  return NextResponse.json({ ...out, onChain: false, note }, { headers: noStore });
 }

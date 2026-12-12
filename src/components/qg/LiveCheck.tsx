@@ -7,6 +7,7 @@ import { groupName, tlsName } from "@/lib/qg/leaf";
 import type { BundleEntry, ModeOutcome } from "@/lib/qg/bundle";
 import { useJson } from "@/lib/useJson";
 import { ResultChip } from "@/components/qg/Result";
+import { noRoundLine, summaryGroup } from "@/lib/statusCopy";
 
 type Ok = { ok: true; entry: BundleEntry; addresses: string[]; resolvedVia: string; cached: boolean; at: number; vantage: string };
 type Refused = { ok: false; host: string; reason: string; stage: string; at: number };
@@ -147,8 +148,8 @@ export function LiveCheck({ initial = "", tone = "dark", oneClick }: { initial?:
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-4">
               <div className="min-w-0">
                 <p className="text-[18px] font-medium [overflow-wrap:anywhere]">{result.entry.host}</p>
-                <p className="qg-mono text-[12px] text-faint">
-                  {result.entry.ip} · {tlsName(result.entry.tls)} · {result.entry.group ? groupName(result.entry.group) : "no group"}
+                <p className="qg-mono text-[12px] text-faint [overflow-wrap:anywhere]">
+                  {result.entry.ip} · {tlsName(result.entry.tls)} · {summaryGroup(result.entry)}
                   {result.entry.cipher ? ` · ${result.entry.cipher}` : ""}
                 </p>
               </div>
@@ -168,7 +169,7 @@ export function LiveCheck({ initial = "", tone = "dark", oneClick }: { initial?:
                     Board hosts are anchored daily (<Link className="qg-link" href={`/round/${health.data.latestRound}`}>round #{health.data.latestRound}</Link>).
                   </>
                 ) : (
-                  <>Board hosts are anchored daily once the ledger is deployed; no round is anchored yet.</>
+                  <>{noRoundLine(health.data?.ledgerDeployed ?? true)}</>
                 )}
               </p>
               {result.entry.certFp && /^0x0+$/.test(result.entry.certFp) === false ? (

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { BRAND, CHAIN, LEDGER_ECDSA_NOTE, PROBER_TRUST_NOTE, boardScope } from "@/config/brand";
+import { BRAND, CHAIN, LEDGER_ECDSA_NOTE, PROBER_TRUST_NOTE } from "@/config/brand";
+import { JsonLd } from "@/components/JsonLd";
 import { quickHosts } from "@/lib/quickhosts";
 import { BOARD_HOSTS } from "@/config/hosts";
 import { LEDGER_RULES } from "@/config/contracts";
@@ -10,23 +11,30 @@ import { LastRound } from "@/components/qg/LastRound";
 import { RESULT_MEANING, ResultChip } from "@/components/qg/Result";
 import { Section } from "@/components/qg/Section";
 import { ArrowRight, GlobeIcon, KeyIcon, LockIcon, ServerIcon, ShieldIcon, ScanIcon } from "@/components/site/Icons";
-import { pageMeta, HOME_DESCRIPTION, HOME_TITLE } from "@/lib/seo";
+import { pageMeta, HOME_TITLE, siteLd } from "@/lib/seo";
+import { statusCopy } from "@/lib/statusCopy";
+import { boardStatus } from "@/lib/server/status";
 
-export const metadata = pageMeta({ path: "/", title: HOME_TITLE, description: HOME_DESCRIPTION });
+// Rendered per request: the wording follows the prober and round counts on QguardLedger (memoized 30 s read, see
+// lib/server/status.ts), the same way /board reads it.
+export const dynamic = "force-dynamic";
+
+const homeCopy = async () => statusCopy(await boardStatus(), BOARD_HOSTS.length);
+
+export async function generateMetadata() {
+  const c = await homeCopy();
+  return pageMeta({ path: "/", title: HOME_TITLE, description: c.homeDescription });
+}
 
 const HEADLINE = BRAND.slogan;
 
-const FEATURES = [
+const features = (daily: { title: string; body: string }) => [
   {
     icon: ScanIcon,
     title: "Live check, any public host",
     body: "Type a name. Our server opens three TLS handshakes on port 443 and reports which key exchange the host accepts. Nothing but a ClientHello is sent, and nothing is written on chain.",
   },
-  {
-    icon: ServerIcon,
-    title: "Daily board, anchored",
-    body: `Once a day the team's prober checks the ${boardScope(BOARD_HOSTS.length)} on the board, signs the results with ML-DSA-44 and anchors their Merkle root in QguardLedger.`,
-  },
+  { icon: ServerIcon, ...daily },
   {
     icon: KeyIcon,
     title: "Verify in your browser",
@@ -41,10 +49,13 @@ const STEPS = [
   { n: "04", t: "Sign and anchor", b: "For board rounds: results become Merkle leaves, the root is signed with ML-DSA-44 (FIPS 204) and posted with the compressed round file in calldata." },
 ];
 
-export default function Home() {
+export default async function Home() {
   const words = HEADLINE.split(" ");
+  const copy = await homeCopy();
+  const FEATURES = features(copy.dailyFeature);
   return (
     <>
+      <JsonLd data={{ ...siteLd, description: copy.homeDescription }} />
       <section className="px-2 pt-2 md:px-3 md:pt-3">
         <div className="qg-hero" data-testid="hero">
           <DotMatrix />
@@ -59,7 +70,7 @@ export default function Home() {
                 </span>
               ))}
             </h1>
-            <p className="qg-lead mx-auto max-w-[680px]">{BRAND.tagline}</p>
+            <p className="qg-lead mx-auto max-w-[680px]" data-testid="tagline" data-phase={copy.phase}>{copy.tagline}</p>
             <div className="mx-auto w-full max-w-[720px] text-left">
               <LiveCheck tone="lime" oneClick={quickHosts(["rpc.mainnet.chain.robinhood.com"], "robinhoodchain.blockscout.com")} />
             </div>
@@ -120,7 +131,7 @@ export default function Home() {
         </p>
       </Section>
 
-      <Section label="Who runs it" title="Today every prober is run by the QuantGuard team" lead="So today the board depends on the team. The contract lets anyone change that.">
+      <Section label="Who runs it" title={copy.whoRuns.title} lead={copy.whoRuns.lead}>
         <div className="grid gap-4 md:grid-cols-2">
           <div className="qg-card" data-reveal>
             <ShieldIcon size={20} />

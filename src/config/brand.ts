@@ -35,10 +35,11 @@ export const BRAND = {
   /** Token name as the owner wrote it ("quantguard"), shown with the brand's capitals. */
   tokenName: "QuantGuard",
   slogan: "Does the RPC, explorer or dapp you use on Robinhood Chain protect its traffic with post-quantum key exchange?",
-  tagline: "QuantGuard checks it live. Daily board rounds are anchored in QguardLedger on Robinhood Chain once the team's prober posts them; none has been posted yet.",
+  /** Static fallback, true in every state. The home hero and llms.txt show the on-chain-state version (lib/statusCopy.ts). */
+  tagline: "QuantGuard checks it live. Daily board rounds go into QguardLedger on Robinhood Chain as probers post them; /rounds shows how many exist.",
   category: "Post-quantum key exchange checks for Robinhood Chain hosts",
   chainName: "Robinhood Chain",
-  description: `${NAME} checks whether a host completes a TLS 1.3 handshake with hybrid post-quantum key exchange (X25519MLKEM768, which pairs X25519 with ML-KEM-768 from NIST FIPS 203). Type any public host for a live check from our server. Once its daily runs start, the team's prober checks the public hosts people use with Robinhood Chain that are on the board, signs the results with ML-DSA-44 (NIST FIPS 204) and anchors their Merkle root in the QguardLedger contract, so anyone can check a round in the browser without trusting this site to read it. That proves the round file is the one the prober signed and anchored, unchanged, not that the handshakes happened as reported: that rests on the prober, and today every prober is the team's. A result describes what one server negotiated with one client at one moment; it is not a security guarantee.`,
+  description: `${NAME} checks whether a host completes a TLS 1.3 handshake with hybrid post-quantum key exchange (X25519MLKEM768, which pairs X25519 with ML-KEM-768 from NIST FIPS 203). Type any public host for a live check from our server. Once its daily runs start, the team's prober checks the public hosts people use with Robinhood Chain that are on the board, signs the results with ML-DSA-44 (NIST FIPS 204) and anchors their Merkle root in the QguardLedger contract, so anyone can check a round in the browser without trusting this site to read it. That proves the round file is the one the prober signed and anchored, unchanged, not that the handshakes happened as reported: that rests on the prober, and the first prober is the team's own. A result describes what one server negotiated with one client at one moment; it is not a security guarantee.`,
   x: X_HANDLE ? `https://x.com/${X_HANDLE}` : "",
   hasX: X_HANDLE.length > 0,
   xHandle: X_HANDLE ? `@${X_HANDLE}` : "",
@@ -52,7 +53,7 @@ export const BRAND = {
  * trusting this site (home, docs, llms.txt, README).
  */
 export const PROBER_TRUST_NOTE =
-  "The signature and the Merkle root prove the round file is the one this prober signed and anchored, unchanged. They do not prove the handshakes happened as reported: that still rests on the prober, and today every prober is the team's.";
+  "The signature and the Merkle root prove the round file is the one this prober signed and anchored, unchanged. They do not prove the handshakes happened as reported: that still rests on the prober, and the first prober is the team's own.";
 
 /** Why ML-DSA-44 is used, without claiming more than it gives. */
 export const LEDGER_ECDSA_NOTE =

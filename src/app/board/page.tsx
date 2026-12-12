@@ -6,30 +6,33 @@ import { ResultChip } from "@/components/qg/Result";
 import { DisputeButton } from "@/components/qg/DisputeButton";
 import { groupName, tlsName, windowStart } from "@/lib/qg/leaf";
 import { readBoard } from "@/lib/server/board";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, siteLd } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { statusCopy } from "@/lib/statusCopy";
+import { boardStatus } from "@/lib/server/status";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = pageMeta({
-  path: "/board",
-  title: `Board: post-quantum TLS on Robinhood Chain hosts | ${BRAND.name}`,
-  description: "RPCs, explorers, dapps and data sites used with Robinhood Chain, checked once a day for X25519MLKEM768 and anchored in QguardLedger. Each result shows its prober, check time and location.",
-});
+const BOARD_TITLE = `Board: post-quantum TLS on Robinhood Chain hosts | ${BRAND.name}`;
+
+// Description follows the prober and round counts on QguardLedger (same memoized read as the board itself).
+export async function generateMetadata() {
+  const c = statusCopy(await boardStatus(), BOARD_HOSTS.length);
+  return pageMeta({ path: "/board", title: BOARD_TITLE, description: c.boardDescription });
+}
 
 const time = (s: number) => new Date(s * 1000).toISOString().slice(11, 16) + " UTC";
 
 export default async function BoardPage() {
   const b = await readBoard();
+  const copy = statusCopy(await boardStatus(), BOARD_HOSTS.length);
   const day = b.window !== null ? windowStart(b.window).toISOString().slice(0, 10) : null;
   const probersToday = new Set(b.rounds.map((r) => r.prober)).size;
   const teamOnly = b.rounds.length > 0 && b.rounds.every((r) => b.probers.find((p) => p.address === r.prober)?.team);
   return (
     <>
-      <PageHead
-        label="Daily board"
-        title="Robinhood Chain hosts"
-        lead={`${BOARD_HOSTS.length} public hosts people use with Robinhood Chain. Once a day each prober checks them all, signs the results with ML-DSA-44 and anchors the Merkle root in QguardLedger.`}
-      />
+      <JsonLd data={{ ...siteLd, description: copy.homeDescription }} />
+      <PageHead label="Daily board" title="Robinhood Chain hosts" lead={copy.boardLead} />
       <div className="qg-wrap grid gap-6">
         {!b.deployed ? (
           <div className="qg-card" data-testid="board-not-deployed">
@@ -143,7 +146,7 @@ export default async function BoardPage() {
           <p>
             Results can differ by region and CDN. Each result shows when it was checked and from where the prober says it ran.
             &ldquo;N of M probers agree&rdquo; counts only probers that posted a round for this day. Two probers run by the same
-            operator are not independent: today every prober is run by the QuantGuard team, so the board depends on the team.
+            operator are not independent: {copy.llmsProbers}
           </p>
           {b.deployed ? (
             <p>

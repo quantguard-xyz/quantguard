@@ -59,7 +59,7 @@ export default function AboutProbePage() {
             <h2 className="text-[20px] font-medium">Daily board rounds</h2>
             <p className="mt-3 text-[15px] leading-relaxed text-muted">
               Once a day each prober checks the {BOARD_HOSTS.length} board hosts, one host after another with a pause between them, and anchors the results in
-              QguardLedger. Today every prober is run by the QuantGuard team; the board shows each prober&apos;s stated location.
+              QguardLedger. The first prober is the team&apos;s own; the board shows each prober&apos;s stated location, and /rounds shows which probers have posted.
             </p>
           </div>
         </div>

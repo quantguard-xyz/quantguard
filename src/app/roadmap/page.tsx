@@ -1,26 +1,31 @@
 import { PageHead } from "@/components/qg/Section";
 import { BRAND } from "@/config/brand";
+import { BOARD_HOSTS } from "@/config/hosts";
 import { pageMeta } from "@/lib/seo";
+import { statusCopy } from "@/lib/statusCopy";
+import { boardStatus } from "@/lib/server/status";
+
+// Rendered per request: the wording follows the prober and round counts on QguardLedger (memoized 30 s read, see
+// lib/server/status.ts), the same way /board reads it.
+export const dynamic = "force-dynamic";
 
 export const metadata = pageMeta({ path: "/roadmap", title: `Roadmap | ${BRAND.name}`, description: `What ${BRAND.name} runs today and what is planned. Planned items are labelled planned.` });
 
-const ITEMS: { stage: string; status: "Running" | "Ready, not started" | "Planned"; items: string[] }[] = [
+type Item = { stage: string; status: "Running" | "Ready, not started" | "Planned"; items: string[] };
+
+function roadmapItems(c: ReturnType<typeof statusCopy>): Item[] {
+  return [
   {
     stage: "Stage 1",
     status: "Running",
     items: [
       "Live check of any public host on port 443: hybrid-only, classical-only and browser-like handshakes from this site's server.",
       "Browser verification of a round: chain reads, Merkle root, ML-DSA-44 signature, contract proveLeaf (works as soon as a round exists).",
-      "QguardLedger on Robinhood Chain: deployed, source verified on the explorer and checked byte for byte with verify-deployment. No round has been posted yet, so the board has no anchored results.",
+      c.roadmapLedger,
+      ...(c.roadmapProber.running ? [c.roadmapProber.text] : []),
     ],
   },
-  {
-    stage: "Stage 1",
-    status: "Ready, not started",
-    items: [
-      "The team's daily prober: checks the board hosts, signs the round with ML-DSA-44 and posts it with its round file in calldata. Not registered on the ledger yet; no round has been posted.",
-    ],
-  },
+  ...(c.roadmapProber.running ? [] : [{ stage: "Stage 1", status: "Ready, not started" as const, items: [c.roadmapProber.text] }]),
   {
     stage: "Stage 2",
     status: "Planned",
@@ -32,8 +37,10 @@ const ITEMS: { stage: string; status: "Running" | "Ready, not started" | "Planne
     ],
   },
 ];
+}
 
-export default function RoadmapPage() {
+export default async function RoadmapPage() {
+  const ITEMS = roadmapItems(statusCopy(await boardStatus(), BOARD_HOSTS.length));
   return (
     <>
       <PageHead label="Roadmap" title="Running, ready, planned" lead="Planned means planned: not built, no date promised." />

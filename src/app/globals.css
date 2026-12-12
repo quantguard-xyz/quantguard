@@ -93,6 +93,15 @@ body {
   .qg-rule::after {
     right: -5px;
   }
+  /* When the rule spans the whole viewport its corner nodes would hang 5 px past the edge (horizontal scroll on phones). */
+  @media (max-width: 1215px) {
+    .qg-rule::before {
+      left: 0;
+    }
+    .qg-rule::after {
+      right: 0;
+    }
+  }
   .qg-display {
     font-weight: 500;
     letter-spacing: -0.025em;

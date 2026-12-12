@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import { BRAND, CHAIN, hasGithub } from "@/config/brand";
+import { NEUTRAL_DESCRIPTION } from "@/lib/statusCopy";
 
 /** Share image version: sha256 prefix of src/app/opengraph-image.jpg (bump when the file changes). */
 export const OG_V = "93cb5830";
-export const OG_ALT = `${BRAND.name}: does this host speak post-quantum TLS? Live checks of X25519MLKEM768, daily board rounds anchored on Robinhood Chain.`;
+export const OG_ALT = `${BRAND.name}: does this host speak post-quantum TLS? Live checks of X25519MLKEM768 and the QguardLedger contract for board rounds on Robinhood Chain.`;
 
 export const HOME_TITLE = `${BRAND.name} | Post-quantum TLS checks for Robinhood Chain hosts`;
-export const HOME_DESCRIPTION = `Check whether a host completes a TLS 1.3 handshake with hybrid post-quantum key exchange (X25519MLKEM768). Live checks from our server; once a day the board of Robinhood Chain RPCs, explorers and dapps is checked, signed with ML-DSA-44 (FIPS 204) and its Merkle root anchored in the QguardLedger contract.`;
+/**
+ * Static default (root layout, JSON-LD): worded to be true before and after the first round. The home page and /board
+ * replace it with the state-dependent description from lib/statusCopy.ts.
+ */
+export const HOME_DESCRIPTION = NEUTRAL_DESCRIPTION;
 
 export function pageMeta({ path, title, description, noindex = false }: { path: string; title: string; description: string; noindex?: boolean }): Metadata {
   const url = `${BRAND.url}${path === "/" ? "" : path}`;
