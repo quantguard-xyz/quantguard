@@ -109,7 +109,7 @@ The site offers to add it when you connect. A wallet is only needed to send a tr
 
 ## Token
 
-$QGUARD is the QuantGuard token on Robinhood Chain. Contract address: announced on https://quantguard.xyz at launch. It has no promised value. Token features (more hosts on the daily board, change alerts) are a Concept until they ship; checks and verification never need the token.
+$QGUARD is the QuantGuard token on Robinhood Chain. Contract address: `0x940fe8e2f1b00b49be73e90364a1ce997d96415e` ([Blockscout](https://robinhoodchain.blockscout.com/token/0x940fe8e2f1b00b49be73e90364a1ce997d96415e)); this is the only address, also shown on https://quantguard.xyz/token. It has no promised value. Token features (more hosts on the daily board, change alerts) are a Concept until they ship; checks and verification never need the token.
 
 ## Deploy your own
 

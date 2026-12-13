@@ -1,6 +1,6 @@
 import { CaPill } from "@/components/site/CaPill";
 import { PageHead } from "@/components/qg/Section";
-import { BRAND, LAUNCHPAD, TOKEN, buyUrl } from "@/config/brand";
+import { BRAND, LAUNCHPAD, TOKEN, buyUrl, chartUrl } from "@/config/brand";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -36,6 +36,11 @@ export default function TokenPage() {
             <a className="qg-pill solid" href={buyUrl()} target="_blank" rel="noreferrer">
               {TOKEN.isLive ? `Trade on ${LAUNCHPAD.name}` : "At launch"}
             </a>
+            {chartUrl(BRAND.ca) && (
+              <a className="qg-pill" href={chartUrl(BRAND.ca)!} target="_blank" rel="noreferrer">
+                Chart on DEXTools
+              </a>
+            )}
           </div>
           <p className="text-[13.5px] text-faint">
             {TOKEN.isLive

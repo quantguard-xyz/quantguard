@@ -1,9 +1,9 @@
 // Single place to change project identity. Everything on the site reads from here.
 // To publish the real token contract address, replace the value of CA below. The header pill, the footer, the token page
-// and every explorer link derive from it. Anything that is not a 0x + 40 hex address is treated as "not launched yet".
+// and every explorer link derive from it. Anything that is not a 0x + 40 hex address is treated as "not launched yet" (TOKEN.isLive false).
 
-/** Contract address of $QGUARD on Robinhood Chain. "TBA" until the owner publishes it. */
-const CA: string = "TBA";
+/** Contract address of $QGUARD on Robinhood Chain (published by the owner 13 Dec 2026; on chain: name QuantGuard, symbol QGUARD, 18 decimals). */
+const CA: string = "0x940fe8e2f1b00b49be73e90364a1ce997d96415e";
 
 /**
  * True once the domain points at this deployment. While false, the production *.vercel.app host is served as is (kept
@@ -132,8 +132,8 @@ export function chartUrl(address: string): string | null {
 }
 
 /**
- * Where $QGUARD launches: TBA in public copy (statements say "launchpad TBA"). Internal note: Pons on Robinhood Chain is the
- * likely launchpad, as for the owner's other launches. Before the CA is real, the buy button opens the launchpad home and says "At launch".
+ * Where $QGUARD trades: Pons on Robinhood Chain. The buy button opens the token's Pons page once CA is a real address; before
+ * that it opened the launchpad home and said "At launch".
  * QuantGuard never needs the token: checks, the board and round verification are free.
  */
 export const LAUNCHPAD = {
